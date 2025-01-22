@@ -1,3 +1,4 @@
+using EasyData.Services;
 using FlagX0.Web.Business.UseCases;
 using FlagX0.Web.Business.UseCases.Flags;
 using FlagX0.Web.Business.UserInfo;
@@ -78,6 +79,10 @@ app.UseAuthorization();
 app.MapControllerRoute(
 	name: "default",
 	pattern: "{controller=Home}/{action=Index}/{id?}");
+
+app.MapEasyData(options => {
+	options.UseDbContext<ApplicationDbContext>();
+});
 
 app.MapRazorPages();
 app.MapGroup("/account").MapIdentityApi<IdentityUser>();
