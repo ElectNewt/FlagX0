@@ -25,6 +25,7 @@ builder.Services.AddScoped<GetPaginatedFlagsUseCase>();
 builder.Services.AddScoped<GetSingleFlagUseCase>();
 builder.Services.AddScoped<UpdateFlagUseCase>();
 builder.Services.AddScoped<DeleteFlagUseCase>();
+builder.Services.AddScoped<BulkUpdateFlagsUseCase>();
 
 builder.Services.AddScoped<IFlagUserDetails, FlagUserDetails>();
 

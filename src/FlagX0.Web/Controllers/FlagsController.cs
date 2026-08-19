@@ -96,5 +96,16 @@ namespace FlagX0.Web.Controllers
 				Pagination = listFlags
 			});
 		}
+
+		[HttpPost("bulk")]
+		public async Task<IActionResult> Bulk(BulkFlagActionRequest request)
+		{
+			int changedFlags = (await flags.Bulk
+				.Execute(request.FlagIds, request.Operation)).Throw();
+
+			TempData["BulkMessage"] = $"{changedFlags} flags updated with '{request.Operation}'.";
+
+			return Redirect(request.ReturnUrl ?? "/flags");
+		}
 	}
 }
