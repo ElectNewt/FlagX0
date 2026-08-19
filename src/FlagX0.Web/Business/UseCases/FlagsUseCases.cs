@@ -3,7 +3,8 @@
 namespace FlagX0.Web.Business.UseCases
 {
 	public record class FlagsUseCases(AddFlagUseCase Add, GetPaginatedFlagsUseCase GetPaginated,
-	GetSingleFlagUseCase Get, UpdateFlagUseCase Update, DeleteFlagUseCase Delete)
+	GetSingleFlagUseCase Get, UpdateFlagUseCase Update, DeleteFlagUseCase Delete,
+	BulkUpdateFlagsUseCase Bulk)
 	{
 	}
 }

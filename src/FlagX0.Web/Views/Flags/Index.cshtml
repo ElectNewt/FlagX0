@@ -2,6 +2,13 @@
 
 <a asp-action="create" asp-controller="flags" class="btn btn-primary">Create Flag</a>
 
+@if (TempData["BulkMessage"] is string bulkMessage)
+{
+	<div class="alert alert-success mt-3" role="alert">
+		@bulkMessage
+	</div>
+}
+
 
 
 <div class="row">
@@ -30,9 +37,25 @@
 	</form>
 </div>
 
+<form asp-action="Bulk" asp-controller="Flags" method="post" asp-antiforgery="false" id="bulk-flags-form">
+	<div class="bulk-actions">
+		<label for="bulk-operation" class="form-label mb-0">Apply to selected</label>
+		<select id="bulk-operation" name="Operation" class="form-select">
+			<option value="enable">Enable</option>
+			<option value="disable">Disable</option>
+			<option value="archive">Archive</option>
+		</select>
+		<input type="hidden" name="ReturnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+		<button type="submit" class="btn btn-secondary">Apply</button>
+		<span id="selected-count" class="text-muted">0 selected</span>
+	</div>
+
 <table class="table">
 	<thead>
 		<tr>
+			<th scope="col">
+				<input id="select-all-flags" class="form-check-input" type="checkbox" />
+			</th>
 			<th scope="col">Flag Name</th>
 			<th scope="col">Active</th>
 			<th scope="col">Actions</th>
@@ -42,6 +65,10 @@
 		@foreach (var flag in Model.Pagination.Items)
 		{
 			<tr>
+				<td>
+					<input class="form-check-input bulk-flag-checkbox" type="checkbox"
+						   name="FlagIds" value="@flag.Id" />
+				</td>
 				<th scope="row">@flag.Name</th>
 				<td>
 					<div class="form-check form-switch">
@@ -61,6 +88,7 @@
 		}
 	</tbody>
 </table>
+</form>
 
 <nav aria-label="Page navigation example">
 	<ul class="pagination">
@@ -112,3 +140,29 @@
 
 	</ul>
 </nav>
+
+@section Scripts
+{
+	<script>
+		(function () {
+			const selectAll = document.getElementById("select-all-flags");
+			const checkboxes = document.querySelectorAll(".bulk-flag-checkbox");
+			const selectedCount = document.getElementById("selected-count");
+
+			function updateCount() {
+				selectedCount.innerHTML = document.querySelectorAll(".bulk-flag-checkbox:checked").length + " selected";
+			}
+
+			selectAll.addEventListener("change", function () {
+				checkboxes.forEach(function (checkbox) {
+					checkbox.checked = selectAll.checked;
+				});
+				updateCount();
+			});
+
+			checkboxes.forEach(function (checkbox) {
+				checkbox.addEventListener("change", updateCount);
+			});
+		})();
+	</script>
+}
